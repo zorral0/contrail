@@ -1,0 +1,46 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		C0000000000000000000A001 = {isa = PBXBuildFile; productRef = C0000000000000000000A101; };
+		C0000000000000000000A002 = {isa = PBXBuildFile; fileRef = C0000000000000000000B002; };
+		C0000000000000000000A003 = {isa = PBXBuildFile; productRef = C0000000000000000000A102; };
+		C0000000000000000000A004 = {isa = PBXBuildFile; fileRef = C0000000000000000000B003; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C0000000000000000000A101 = {isa = XCSwiftPackageProductDependency; productName = FlightCore; };
+		C0000000000000000000A102 = {isa = XCSwiftPackageProductDependency; productName = FlightCore; };
+		C0000000000000000000B001 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Contrail.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0000000000000000000B002 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C0000000000000000000B003 = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ContrailWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0000000000000000000C001 = {isa = PBXFileSystemSynchronizedRootGroup; name = App; path = ../Sources/Contrail; sourceTree = "<group>"; };
+		C0000000000000000000C002 = {isa = PBXFileSystemSynchronizedRootGroup; path = Shared; sourceTree = "<group>"; };
+		C0000000000000000000C003 = {isa = PBXFileSystemSynchronizedRootGroup; path = Widgets; sourceTree = "<group>"; };
+		C0000000000000000000C004 = {isa = PBXFileSystemSynchronizedRootGroup; path = Phone; sourceTree = "<group>"; };
+		C0000000000000000000D001 = {isa = PBXGroup; children = (C0000000000000000000C001, C0000000000000000000C004, C0000000000000000000C002, C0000000000000000000C003, C0000000000000000000B002, C0000000000000000000D002, ); sourceTree = "<group>"; };
+		C0000000000000000000D002 = {isa = PBXGroup; children = (C0000000000000000000B001, C0000000000000000000B003, ); name = Products; sourceTree = "<group>"; };
+		C0000000000000000000E001 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C0000000000000000000E002 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (C0000000000000000000A001, ); runOnlyForDeploymentPostprocessing = 0; };
+		C0000000000000000000E003 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (C0000000000000000000A002, ); runOnlyForDeploymentPostprocessing = 0; };
+		C0000000000000000000E004 = {isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (); inputPaths = (); outputPaths = (); name = "Copy pictures and timetable"; runOnlyForDeploymentPostprocessing = 0; shellPath = /bin/sh; shellScript = "\"$SRCROOT/copy-art.sh\"\n"; };
+		C0000000000000000000E005 = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (C0000000000000000000A004, ); name = "Embed Widgets"; runOnlyForDeploymentPostprocessing = 0; };
+		C0000000000000000000E011 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C0000000000000000000E012 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (C0000000000000000000A003, ); runOnlyForDeploymentPostprocessing = 0; };
+		C0000000000000000000F001 = {isa = PBXNativeTarget; name = Contrail; productName = Contrail; productReference = C0000000000000000000B001; productType = "com.apple.product-type.application"; buildConfigurationList = C0000000000000000000F101; buildPhases = (C0000000000000000000E001, C0000000000000000000E002, C0000000000000000000E003, C0000000000000000000E004, C0000000000000000000E005, ); buildRules = (); dependencies = (C0000000000000000000F301, ); fileSystemSynchronizedGroups = (C0000000000000000000C001, C0000000000000000000C002, C0000000000000000000C004, ); packageProductDependencies = (C0000000000000000000A101, ); };
+		C0000000000000000000F002 = {isa = PBXNativeTarget; name = ContrailWidgets; productName = ContrailWidgets; productReference = C0000000000000000000B003; productType = "com.apple.product-type.app-extension"; buildConfigurationList = C0000000000000000000F102; buildPhases = (C0000000000000000000E011, C0000000000000000000E012, ); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (C0000000000000000000C002, C0000000000000000000C003, ); packageProductDependencies = (C0000000000000000000A102, ); };
+		C0000000000000000000F301 = {isa = PBXTargetDependency; target = C0000000000000000000F002; targetProxy = C0000000000000000000F302; };
+		C0000000000000000000F302 = {isa = PBXContainerItemProxy; containerPortal = C0000000000000000000F900; proxyType = 1; remoteGlobalIDString = C0000000000000000000F002; remoteInfo = ContrailWidgets; };
+		C0000000000000000000F101 = {isa = XCConfigurationList; buildConfigurations = (C0000000000000000000F201, C0000000000000000000F202, ); defaultConfigurationName = Release; };
+		C0000000000000000000F102 = {isa = XCConfigurationList; buildConfigurations = (C0000000000000000000F203, C0000000000000000000F204, ); defaultConfigurationName = Release; };
+		C0000000000000000000F100 = {isa = XCConfigurationList; buildConfigurations = (C0000000000000000000F205, C0000000000000000000F206, ); defaultConfigurationName = Release; };
+		C0000000000000000000F201 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; INFOPLIST_FILE = Contrail.plist; CODE_SIGN_ENTITLEMENTS = Contrail.entitlements; PRODUCT_BUNDLE_IDENTIFIER = local.contrail.phone; PRODUCT_NAME = Contrail; }; };
+		C0000000000000000000F202 = {isa = XCBuildConfiguration; name = Release; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; INFOPLIST_FILE = Contrail.plist; CODE_SIGN_ENTITLEMENTS = Contrail.entitlements; PRODUCT_BUNDLE_IDENTIFIER = local.contrail.phone; PRODUCT_NAME = Contrail; }; };
+		C0000000000000000000F203 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {INFOPLIST_FILE = Widgets.plist; CODE_SIGN_ENTITLEMENTS = Widgets.entitlements; PRODUCT_BUNDLE_IDENTIFIER = local.contrail.phone.widgets; PRODUCT_NAME = ContrailWidgets; SKIP_INSTALL = YES; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); }; };
+		C0000000000000000000F204 = {isa = XCBuildConfiguration; name = Release; buildSettings = {INFOPLIST_FILE = Widgets.plist; CODE_SIGN_ENTITLEMENTS = Widgets.entitlements; PRODUCT_BUNDLE_IDENTIFIER = local.contrail.phone.widgets; PRODUCT_NAME = ContrailWidgets; SKIP_INSTALL = YES; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); }; };
+		C0000000000000000000F205 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; ENABLE_USER_SCRIPT_SANDBOXING = NO; GENERATE_INFOPLIST_FILE = NO; IPHONEOS_DEPLOYMENT_TARGET = 18.0; MARKETING_VERSION = 0.1; ONLY_ACTIVE_ARCH = YES; SDKROOT = iphoneos; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; };
+		C0000000000000000000F206 = {isa = XCBuildConfiguration; name = Release; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; ENABLE_USER_SCRIPT_SANDBOXING = NO; GENERATE_INFOPLIST_FILE = NO; IPHONEOS_DEPLOYMENT_TARGET = 18.0; MARKETING_VERSION = 0.1; SDKROOT = iphoneos; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; VALIDATE_PRODUCT = YES; }; };
+		C0000000000000000000F800 = {isa = XCLocalSwiftPackageReference; relativePath = ..; };
+		C0000000000000000000F900 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2700; }; buildConfigurationList = C0000000000000000000F100; compatibilityVersion = "Xcode 16.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = C0000000000000000000D001; packageReferences = (C0000000000000000000F800, ); preferredProjectObjectVersion = 77; productRefGroup = C0000000000000000000D002; projectDirPath = ""; projectRoot = ""; targets = (C0000000000000000000F001, C0000000000000000000F002, ); };
+	};
+	rootObject = C0000000000000000000F900;
+}

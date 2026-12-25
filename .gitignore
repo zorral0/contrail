@@ -1,0 +1,17 @@
+.build*/
+.swiftpm/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+HANDOFF.md
+Logos/
+Planes/
+Demo/
+*.mp4
+*.mov
+logbook.json
+friends.json
+devices.json
+delay-outcomes.json
