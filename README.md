@@ -7,11 +7,27 @@
 ![Tests](https://img.shields.io/badge/Swift%20Testing-100%20tests-34C759)
 ![Offline Ready](https://img.shields.io/badge/Data%20Packs-1.45%20MB%20zlib-5856D6)
 
-<p align="center">
-  <img src="docs/demo.gif" alt="Contrail Demo Preview" width="760">
-</p>
+### Full 1080p Walkthrough Video
 
-> **Full 1080p Demo Video:** *Uploaded in [Releases (v1.0)](https://github.com/zorral0/contrail/releases/tag/v1.0)* (all flights shown are synthetic sample data).
+https://github.com/zorral0/contrail/releases/download/v1.0/Contrail_Demo.mp4
+
+*(Direct download: [Contrail_Demo.mp4 · 1080p, 77s](https://github.com/zorral0/contrail/releases/tag/v1.0) — all flights shown are synthetic sample data.)*
+
+---
+
+## Feature Screenshots
+
+| 3D Aircraft Livery & Flight Path | Live Airport Gate & Terminal Map |
+| :---: | :---: |
+| ![3D Aircraft Livery and Flight Path](docs/01_plane_livery.png) | ![Toronto Pearson Satellite Gate Map](docs/02_airport_gates.png) |
+
+| macOS 3D Satellite Globe | All-Time Flight Passport |
+| :---: | :---: |
+| ![macOS 3D Satellite Globe](docs/04_macos_globe.png) | ![All-Time Flight Passport](docs/05_passport_map.png) |
+
+<p align="center">
+  <img src="docs/03_live_activity.png" alt="Dynamic Island Live Activity and Home Screen Widget" width="760">
+</p>
 
 ---
 
@@ -41,13 +57,13 @@ Because macOS MapKit snaps globe moves regardless of SwiftUI animation duration 
 
 ```
 Sources/
-├── FlightCore/     # Pure Foundation core: Radar, AeroAPI, Glide, Geo, DelayModel, SharedFlights (100 @Test specs)
-└── Contrail/       # Shared SwiftUI app layer, MapGlider, SceneKit PlaneArt baker, macOS/iOS views
-iOS/                # Xcode project, Widgets, Live Activities, BackgroundTasks, AppIntents
+├── FlightCore/      # Pure Foundation core: Radar, AeroAPI, Glide, Geo, DelayModel, SharedFlights (100 @Test specs)
+└── Contrail/        # Shared SwiftUI app layer, MapGlider, SceneKit PlaneArt baker, macOS/iOS views
+iOS/                 # Xcode project, Widgets, Live Activities, BackgroundTasks, AppIntents
 Tests/
 └── FlightCoreTests/ # 9 Swift Testing suites (Core, Radar, Live, SharedFlights, Glide, Timetable, Logbook, Trip, Assistant)
-Data/               # Compressed offline Timetable.z & Routes.z (1.45 MB combined)
-tools/              # Python & Swift offline data/timetable/livery builders + mock FlightAware server
+Data/                # Compressed offline Timetable.z & Routes.z (1.45 MB combined)
+tools/               # Python & Swift offline data/timetable/livery builders + mock FlightAware server
 ```
 
 ## Build & Test
