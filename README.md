@@ -1,8 +1,4 @@
-<p align="left">
-  <img src="docs/icon.png" alt="Contrail App Icon" width="52" align="left" style="margin-right:12px;">
-</p>
-
-# Contrail
+<h1><img src="docs/icon.png" alt="Contrail App Icon" width="40" valign="middle" /> &nbsp;Contrail</h1>
 
 **Native macOS, iOS, and iPadOS flight tracker** built with SwiftUI, MapKit, SceneKit, and a pure-Foundation shared core (`FlightCore`).
 
