@@ -128,7 +128,11 @@ public struct AirportLayout: Codable, Hashable, Sendable {
         var best: [String: (size: Double, place: GeoPoint)] = [:]
         for t in terminals {
             guard let n = Self.shortenTerminalLabel(t.name) else { continue }
-            let la = t.ring.map(\.latitude), lo = t.ring.map(\.longitude), size = ((la.max() ?? 0) - (la.min() ?? 0)) * ((lo.max() ?? 0) - (lo.min() ?? 0))
+            let la = t.ring.map(\.latitude)
+            let lo = t.ring.map(\.longitude)
+            let spanLat = (la.max() ?? 0) - (la.min() ?? 0)
+            let spanLon = (lo.max() ?? 0) - (lo.min() ?? 0)
+            let size = spanLat * spanLon
             if size > best[n]?.size ?? -1 { best[n] = (size, t.center) }
         }
         return best.map { Gate(name: $0.key, place: $0.value.place) }.sorted { $0.name < $1.name }
