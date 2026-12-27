@@ -1,4 +1,4 @@
-<h1><img src="docs/icon.png" alt="Contrail icon" width="40" valign="middle" /> &nbsp;Contrail</h1>
+<h1><img src="docs/icon.png?v=2" alt="Contrail icon" width="40" valign="middle" /> &nbsp;Contrail</h1>
 
 A flight tracker for macOS, iOS, and iPadOS built with SwiftUI, MapKit, and SceneKit. The tracking, timetable, and sync logic lives in a pure-Foundation package (`FlightCore`) shared across Apple platforms.
 
