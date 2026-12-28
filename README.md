@@ -4,7 +4,7 @@ A flight tracker for macOS, iOS, and iPadOS built with SwiftUI, MapKit, and Scen
 
 ![Contrail overview](docs/hero.png)
 
-[Watch the walkthrough video (1080p, 77s)](https://github.com/zorral0/contrail/releases/tag/v1.0). All flights shown are synthetic sample data.
+[Watch the 4K demo video (28s)](https://github.com/zorral0/contrail/releases/tag/v1.0). All flights shown are synthetic sample data.
 
 | Live Flight & Globe | Airport Gate Map | Passport | Flight Details |
 | :---: | :---: | :---: | :---: |
