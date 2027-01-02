@@ -174,7 +174,12 @@ struct ReportSheet: View {
     private func share(_ f: [Flight], _ keys: (Flight) -> [String], late: (Flight) -> Bool) -> [Share] {
         Dictionary(grouping: f) { keys($0)[0] }.map { (key: $0.key, count: $0.value.count, late: Double($0.value.filter(late).count) / Double($0.value.count)) }.sorted { ($1.late, $1.count, $0.key) < ($0.late, $0.count, $1.key) }
     }
-    private func percent(_ s: [Share]) -> String { let n = s.reduce(0) { $0 + $1.count }; return n == 0 ? "0%" : "\(Int((s.reduce(0) { $0 + $1.late * Double($1.count) } / Double(n) * 100).rounded()))%" }
+    private func percent(_ s: [Share]) -> String {
+        let n = s.reduce(0) { $0 + $1.count }
+        guard n > 0 else { return "0%" }
+        let weighted = s.reduce(0.0) { $0 + $1.late * Double($1.count) }
+        return "\(Int((weighted / Double(n) * 100).rounded()))%"
+    }
 
     // MARK: Aircraft
 

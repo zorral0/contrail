@@ -165,7 +165,10 @@ import UniformTypeIdentifiers
         for y in s.crown..<min(h - q, s.belly + 1) { for x in q..<(w - q) {
             let i = y * w + x, c = SIMD3(s.px[i * 4], s.px[i * 4 + 1], s.px[i * 4 + 2]), u = (Double(x) + 0.5) / Double(q) - 0.5, v = (Double(y) + 0.5) / Double(q) - 0.5, X = Int(u), Y = Int(v), fu = Float(u - Double(X)), fv = Float(v - Double(Y))
             func soft(_ X: Int, _ Y: Int) -> SIMD3<Float> { let k = (min(H - 1, Y) * W + min(W - 1, X)) * 3; return SIMD3(calm[k], calm[k + 1], calm[k + 2]) }
-            let b = (soft(X, Y) * (1 - fu) + soft(X + 1, Y) * fu) * (1 - fv) + (soft(X, Y + 1) * (1 - fu) + soft(X + 1, Y + 1) * fu) * fv, off = abs(c - b).max()
+            let top: SIMD3<Float> = soft(X, Y) * (1 - fu) + soft(X + 1, Y) * fu
+            let bot: SIMD3<Float> = soft(X, Y + 1) * (1 - fu) + soft(X + 1, Y + 1) * fu
+            let b: SIMD3<Float> = top * (1 - fv) + bot * fv
+            let off = abs(c - b).max()
             let low = Double(y - s.crown) > tall * 0.74
             if x >= x0 && !low ? off > 0.05 && !long[y / q * W + x / q] : off > 0.015 && (c.min() > 0.72 && b.min() > 0.93 || low && b.max() < 0.35 && c.min() > b.max()) { for j in 0..<3 { s.px[i * 4 + j] = b[j] } }
         } }
@@ -174,7 +177,21 @@ import UniformTypeIdentifiers
         // An emblem that touches the edge on a few rows shouldn't run off it, so each row takes the middle color of the rows around it.
         func edge(_ y: Int, _ front: Bool) -> SIMD3<Float> { let e = s.fin[y]; return e.1 > e.0 + 24 ? s.at(Double(front ? e.0 + 8 : e.1 - 6), Double(y)) : SIMD3(repeating: -1) }
         let fronts = (0..<max(1, s.crown)).map { edge($0, true) }, backs = (0..<max(1, s.crown)).map { edge($0, false) }, reach = max(4, (s.crown - s.finTop) / 7)
-        func middle(_ of: [SIMD3<Float>], _ y: Int) -> SIMD3<Float> { let near = stride(from: max(s.finTop, y - reach), through: min(s.crown - 1, y + reach), by: 3).map { of[$0] }.filter { $0.x >= 0 }; guard !near.isEmpty else { return SIMD3(repeating: 1) }; return SIMD3((0..<3).map { c in near.map { $0[c] }.sorted()[near.count / 2] }) }
+        func middle(_ of: [SIMD3<Float>], _ y: Int) -> SIMD3<Float> {
+            let lo = max(s.finTop, y - reach)
+            let hi = min(s.crown - 1, y + reach)
+            var near: [SIMD3<Float>] = []
+            for row in stride(from: lo, through: hi, by: 3) {
+                let sample = of[row]
+                if sample.x >= 0 { near.append(sample) }
+            }
+            guard !near.isEmpty else { return SIMD3(repeating: 1) }
+            let mid = near.count / 2
+            let r = near.map { $0.x }.sorted()[mid]
+            let g = near.map { $0.y }.sorted()[mid]
+            let b = near.map { $0.z }.sorted()[mid]
+            return SIMD3(r, g, b)
+        }
         s.rim = (0..<max(1, s.crown)).map { $0 < s.finTop ? (SIMD3(repeating: 1), SIMD3(repeating: 1)) : (middle(fronts, $0), middle(backs, $0)) }
         return s
     }

@@ -118,8 +118,12 @@ struct Press: ButtonStyle {
 extension View {
     /// Liquid Glass on systems that have it, a plain frosted surface elsewhere. For controls that float over a page or the map.
     @ViewBuilder func glass(in shape: some Shape, tint: Color? = nil) -> some View {
+        #if compiler(>=6.2)
         if #available(macOS 26, iOS 26, *) { glassEffect(.regular.tint(tint).interactive(), in: shape) }
         else { background(tint ?? Ink.raised.opacity(0.7), in: shape).background(.ultraThinMaterial, in: shape) }
+        #else
+        background(tint ?? Ink.raised.opacity(0.7), in: shape).background(.ultraThinMaterial, in: shape)
+        #endif
     }
 }
 
